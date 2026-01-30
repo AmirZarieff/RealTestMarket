@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'screens/home_screen.dart';
 import 'screens/scan_screen.dart';
 import 'screens/history_screen.dart';
@@ -10,8 +11,21 @@ import 'screens/account_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/help_support_screen.dart';
 import 'screens/about_us_screen.dart';
+import 'screens/activity_tracker_screen.dart';
+import 'screens/progress_summary_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  // Initialize Firebase
+  // Note: Make sure to add your firebase_options.dart file
+  // Run: flutterfire configure
+  try {
+    await Firebase.initializeApp();
+  } catch (e) {
+    print('Firebase initialization error: $e');
+  }
+  
   runApp(const RecycleMateApp());
 }
 
@@ -22,6 +36,7 @@ class RecycleMateApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'RecycleMate',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF2E7D32), // Green color for recycling
@@ -43,6 +58,8 @@ class RecycleMateApp extends StatelessWidget {
         '/settings': (context) => const SettingsScreen(),
         '/help-support': (context) => const HelpSupportScreen(),
         '/about-us': (context) => const AboutUsScreen(),
+        '/activity-tracker': (context) => const ActivityTrackerScreen(),
+        '/progress-summary': (context) => const ProgressSummaryScreen(),
       },
     );
   }
@@ -61,8 +78,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   final List<Widget> _screens = [
     const HomeScreen(),
     const HistoryScreen(),
-    const ScanScreen(),
-    const NotificationsScreen(),
     const AccountScreen(),
   ];
 
@@ -80,14 +95,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.qr_code_scanner),
-            label: 'Scan',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.notifications),
-            label: 'Notifications',
-          ),
           BottomNavigationBarItem(
             icon: Icon(Icons.account_circle),
             label: 'Account',

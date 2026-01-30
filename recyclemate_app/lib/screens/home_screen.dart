@@ -57,6 +57,19 @@ class HomeScreen extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton.icon(
+                      onPressed: () => Navigator.pushNamed(context, '/activity-tracker'),
+                      icon: const Icon(Icons.track_changes),
+                      label: const Text('Track Recycling Activity'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.green[700],
+                        foregroundColor: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
                       onPressed: () => Navigator.pushNamed(context, '/scan'),
                       icon: const Icon(Icons.qr_code_scanner),
                       label: const Text('Scan Recyclables'),
