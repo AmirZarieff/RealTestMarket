@@ -57,7 +57,8 @@ class HomeScreen extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton.icon(
-                      onPressed: () => Navigator.pushNamed(context, '/activity-tracker'),
+                      onPressed: () =>
+                          Navigator.pushNamed(context, '/activity-tracker'),
                       icon: const Icon(Icons.track_changes),
                       label: const Text('Track Recycling Activity'),
                       style: ElevatedButton.styleFrom(
@@ -73,6 +74,25 @@ class HomeScreen extends StatelessWidget {
                       onPressed: () => Navigator.pushNamed(context, '/scan'),
                       icon: const Icon(Icons.qr_code_scanner),
                       label: const Text('Scan Recyclables'),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () => Navigator.pushNamed(context, '/search'),
+                      icon: const Icon(Icons.search),
+                      label: const Text('Manual Search'),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () =>
+                          Navigator.pushNamed(context, '/recycling-guide'),
+                      icon: const Icon(Icons.menu_book),
+                      label: const Text('Recycling Guide'),
                     ),
                   ),
                   const SizedBox(height: 12),

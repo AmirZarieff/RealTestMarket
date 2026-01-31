@@ -13,10 +13,12 @@ import 'screens/help_support_screen.dart';
 import 'screens/about_us_screen.dart';
 import 'screens/activity_tracker_screen.dart';
 import 'screens/progress_summary_screen.dart';
+import 'screens/search_screen.dart';
+import 'screens/recycling_guide_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   // Initialize Firebase
   // Note: Make sure to add your firebase_options.dart file
   // Run: flutterfire configure
@@ -25,7 +27,7 @@ void main() async {
   } catch (e) {
     print('Firebase initialization error: $e');
   }
-  
+
   runApp(const RecycleMateApp());
 }
 
@@ -60,6 +62,8 @@ class RecycleMateApp extends StatelessWidget {
         '/about-us': (context) => const AboutUsScreen(),
         '/activity-tracker': (context) => const ActivityTrackerScreen(),
         '/progress-summary': (context) => const ProgressSummaryScreen(),
+        '/search': (context) => const SearchScreen(),
+        '/recycling-guide': (context) => const RecyclingGuideScreen(),
       },
     );
   }
